@@ -47,6 +47,15 @@
         };
       in
       {
+        # Portal Worker tests (fake data only; no network, no Cloudflare).
+        checks.portal-tests = pkgs.runCommand "portal-tests" { nativeBuildInputs = [ pkgs.nodejs_22 ]; } ''
+          cp -r ${./portal} work
+          chmod -R u+w work
+          cd work
+          node --test test/*.test.js
+          touch $out
+        '';
+
         packages.default = cashconsults-site;
         packages.site = cashconsults-site;
 

@@ -1,0 +1,20 @@
+{
+  // The client portal Worker. SEPARATE from the static site's wrangler.jsonc
+  // at the repo root, so merging this never changes what the site deploys.
+  // Nothing here is live: no route, no real bucket, no secrets.
+  // Wiring it up is Lord Gig's step (see portal/README.md, "Going live").
+  "name": "cashconsults-portal",
+  "main": "src/index.js",
+  "compatibility_date": "2026-07-07",
+  "r2_buckets": [
+    { "binding": "PORTAL_BUCKET", "bucket_name": "cashconsults-portal-PLACEHOLDER" }
+  ],
+  "vars": {
+    // Cloudflare Zero Trust team domain and the Access application AUD tag.
+    "ACCESS_TEAM_DOMAIN": "PLACEHOLDER.cloudflareaccess.com",
+    "ACCESS_AUD": "PLACEHOLDER"
+  }
+  // Secrets, set in the dashboard or with `wrangler secret put`, never here:
+  //   CLIENTS  JSON object {"client@example.test": "client-001"}  (email -> client id)
+  //   STAFF    JSON array  ["appraiser@example.test"]
+}

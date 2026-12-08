@@ -18,6 +18,7 @@ runbook that got it there is [`CLOUDFLARE_MIGRATION.md`](CLOUDFLARE_MIGRATION.md
 | Path                            | What it is                                               |
 | ------------------------------- | -------------------------------------------------------- |
 | `site/`                         | The deployable site: `index.html` (hand-authored static HTML — the source of truth for the live markup), `support/index.html` (the CashDesk remote-help page), `_redirects` and `assets/` (optimized images). |
+| `portal/`                       | The client portal Worker (first slice, **not deployed**): its own `wrangler.jsonc`, tests and README. Plan: [`docs/client-portal-plan.md`](docs/client-portal-plan.md). |
 | `design/`                       | The original design source (`Cash Consulting Site.dc.html`), full-size assets, and the deploy handoff notes — kept as the design reference. |
 | `flake.nix`                     | Builds the deployable site (running `tidy` over every page) and provides the dev shell. |
 | `.github/workflows/check.yml`   | PR gate: checks and builds the flake and uploads the built site as a downloadable artifact. |
