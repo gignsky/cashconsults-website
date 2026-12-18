@@ -1,8 +1,32 @@
+// Cloudflare Workers static-assets config. The site is an Astro static build;
+// `npm run build` (scripts/cloudflare-build.sh in Workers Builds) writes it to
+// dist/, which is what gets served. public/_redirects is copied into dist/ by
+// the build and read natively by the assets runtime.
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cashconsults-website",
-  "compatibility_date": "2026-07-07",
-  "assets": {
-    "directory": "site"
-  }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "cashconsults-website",
+	"compatibility_date": "2026-07-07",
+	"assets": {
+		"directory": "dist"
+	},
+	"env": {
+		// Beta: always the current state of the `rolling` branch, so changes can
+		// be seen before they are promoted to `main`, as on kottonmouth and
+		// christina-website. Deployed with `npx wrangler deploy --env beta`
+		// from a build of `rolling`. The production Worker above is untouched.
+		// The zone must be active in the Cloudflare account that owns the API
+		// token, or the deploy fails.
+		"beta": {
+			"name": "cashconsults-website-beta",
+			"assets": {
+				"directory": "dist"
+			},
+			"routes": [
+				{
+					"pattern": "beta.cashconsults.com",
+					"custom_domain": true
+				}
+			]
+		}
+	}
 }

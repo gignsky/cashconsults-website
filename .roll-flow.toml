@@ -1,0 +1,44 @@
+# roll-flow config -- see github.com/gignsky/roll-flow/blob/main/docs/config.md
+#
+# Branch model: roll/N-MMDD-slug -> rolling -> main. Mode `manage` (Lord Gig,
+# 17 Dec 2026). The two gates are the ones .github/workflows/check.yml runs on a
+# PR, so promoting locally and promoting through a pull request check the same
+# things. Run `rf` from inside `nix develop`.
+#
+# Every push to `main` deploys the live site (Cloudflare Workers Builds).
+
+config_version = 1
+repo_root = "/home/gig/local_repos/cashconsults-website"
+rolling_branch = "rolling"
+stable_branch = "main"
+roll_prefix = "roll/"
+
+# package.json carries a version, so rf's version gate applies to it. Tags are
+# left off: nothing in this repo is released by tag.
+version_gate = true
+tag_on_promote = false
+tag_on_graduate = false
+push_tag = false
+dev_versions = false
+
+mode = "manage"
+username = "gig"
+hosts = []
+
+roll_to_rolling_gates = [
+    "nix flake check --print-build-logs",
+    "nix build .#site --print-build-logs",
+]
+
+rolling_to_main_gates = [
+    "nix flake check --print-build-logs",
+    "nix build .#site --print-build-logs",
+]
+
+host_gates = []
+clean_protect = []
+pull_mode = "ff-only"
+lazygit_command = "lazygit"
+version_manifest = "auto"
+
+[host_active]
